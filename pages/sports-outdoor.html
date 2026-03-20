@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Brand — Sports & Outdoor</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<style>
+.cat-hero{background:linear-gradient(135deg,#14532d 0%,#15803d 60%,#22c55e 100%);border-radius:6px;padding:32px 36px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;overflow:hidden}
+.cat-hero-text h1{font-size:28px;font-weight:700;color:#fff;margin-bottom:6px}
+.cat-hero-text p{font-size:13px;color:rgba(255,255,255,.72);max-width:380px;line-height:1.7}
+.cat-hero-stats{display:flex;gap:24px;margin-top:18px}
+.hstat b{display:block;font-size:18px;font-weight:700;color:#fff}
+.hstat span{font-size:11px;color:rgba(255,255,255,.55)}
+.cat-hero-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:14px 20px;color:#fff;font-size:13px;flex-shrink:0;line-height:1.8}
+.subcats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+.subcat-card{background:#fff;border:1px solid #f0f0f0;border-radius:6px;padding:16px 12px;text-align:center;cursor:pointer;transition:all .15s}
+.subcat-card:hover,.subcat-card.active{border-color:#15803d}
+.subcat-icon{font-size:22px;margin-bottom:8px}
+.subcat-name{font-size:12px;font-weight:600;color:#333}
+.subcat-count{font-size:11px;color:#aaa;margin-top:2px}
+</style>
+</head>
+<body>
+<div id="header"></div>
+<div class="page-wrap">
+  <div class="breadcrumb">
+    <span onclick="window.location.href='../index.html'">Home</span><span class="sep">›</span>
+    <span class="cur">Sports & Outdoor</span>
+  </div>
+  <div class="cat-hero">
+    <div class="cat-hero-text">
+      <h1>⚽ Sports & Outdoor</h1>
+      <p>Gear up for every adventure. From gym equipment to camping essentials — premium sports and outdoor products shipped worldwide.</p>
+      <div class="cat-hero-stats">
+        <div class="hstat"><b>16+</b><span>Products shown</span></div>
+        <div class="hstat"><b>Verified</b><span>Suppliers</span></div>
+        <div class="hstat"><b>Fast</b><span>Worldwide delivery</span></div>
+      </div>
+    </div>
+    <div class="cat-hero-badge">🏆 Endorsed by<br>professional athletes<br>Bulk team orders</div>
+  </div>
+  <div class="subcats"><div class="subcat-card active"><div class="subcat-icon">🏃</div><div class="subcat-name">Fitness</div><div class="subcat-count">1,800</div></div><div class="subcat-card"><div class="subcat-icon">⛺</div><div class="subcat-name">Camping</div><div class="subcat-count">640</div></div><div class="subcat-card"><div class="subcat-icon">🚴</div><div class="subcat-name">Cycling</div><div class="subcat-count">420</div></div><div class="subcat-card"><div class="subcat-icon">⚽</div><div class="subcat-name">Team Sports</div><div class="subcat-count">380</div></div><div class="subcat-card"><div class="subcat-icon">🏊</div><div class="subcat-name">Water Sports</div><div class="subcat-count">290</div></div></div>
+  <div class="listing-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="listing-main">
+      <div class="toolbar">
+        <p class="toolbar-info"><strong id="cnt">16</strong> items in <strong>Sports & Outdoor</strong></p>
+        <div class="toolbar-right">
+          <label style="display:flex;align-items:center;gap:5px;font-size:12px;color:#666;cursor:pointer">
+            <input type="checkbox" id="ver-only" onchange="applyF()" style="accent-color:#15803d"/>Verified only
+          </label>
+          <select class="sort-sel" id="sort-sel" onchange="applyF()">
+            <option>Featured</option><option>Price: Low to High</option><option>Price: High to Low</option><option>Most Orders</option>
+          </select>
+          <div class="view-btns">
+            <button class="vbtn on" id="gbtn" onclick="setV('grid')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.25 2A2.25 2.25 0 0 0 2 4.25v2.5A2.25 2.25 0 0 0 4.25 9h2.5A2.25 2.25 0 0 0 9 6.75v-2.5A2.25 2.25 0 0 0 6.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 2 13.25v2.5A2.25 2.25 0 0 0 4.25 18h2.5A2.25 2.25 0 0 0 9 15.75v-2.5A2.25 2.25 0 0 0 6.75 11h-2.5Zm9-9A2.25 2.25 0 0 0 11 4.25v2.5A2.25 2.25 0 0 0 13.25 9h2.5A2.25 2.25 0 0 0 18 6.75v-2.5A2.25 2.25 0 0 0 15.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 11 13.25v2.5A2.25 2.25 0 0 0 13.25 18h2.5A2.25 2.25 0 0 0 18 15.75v-2.5A2.25 2.25 0 0 0 15.75 11h-2.5Z" clip-rule="evenodd"/></svg></button>
+            <button class="vbtn" id="lbtn" onclick="setV('list')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 4.75A.75.75 0 0 1 2.75 4h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 4.75Zm0 10.5a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75ZM2 10a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 10Z" clip-rule="evenodd"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="tags-row" id="tags-row"></div>
+      <div id="products-area"></div>
+      <div class="pager" id="pager"></div>
+    </div>
+  </div>
+</div>
+<div id="footer"></div>
+<script src="../assets/images.js"></script>
+<script src="../js/shared.js"></script>
+<script>
+const PRODS=[
+  {id:1,name:"Concept2 RowErg Rowing Machine",price:990.00,oldPrice:1100.00,rating:5.0,orders:155,ship:"Free Shipping",verified:true,brand:"Concept2",feat:"PM5 Monitor",img:"image_33",desc:"Most popular rowing machine worldwide. PM5 performance monitor, foldable, Bluetooth."},
+  {id:2,name:"Garmin Forerunner 965 GPS Watch",price:599.00,oldPrice:699.00,rating:5.0,orders:210,ship:"Free Shipping",verified:true,brand:"Garmin",feat:"AMOLED GPS",img:"8_1",desc:"AMOLED display, Training Readiness score, race predictor, maps, 31 hour GPS battery."},
+  {id:3,name:"Yeti Tundra 45 Cooler",price:325.00,oldPrice:380.00,rating:5.0,orders:140,ship:"Free Shipping",verified:true,brand:"Yeti",feat:"RotomoldeD",img:"image_26",desc:"RotomoldeD construction, bear-resistant certified, 45L capacity, keeps ice 5 days."},
+  {id:4,name:"MSR Hubba Hubba 2-Person Tent",price:449.00,oldPrice:520.00,rating:4.5,orders:88,ship:"Free Shipping",verified:true,brand:"MSR",feat:"Ultralight",img:"image_26",desc:"1.72kg, 4-season capable, freestanding, vestibule storage, fully seam-taped."},
+  {id:5,name:"Osprey Atmos AG 65L Backpack",price:340.00,oldPrice:420.00,rating:5.0,orders:95,ship:"Free Shipping",verified:true,brand:"Osprey",feat:"Anti-Gravity",img:"image_26",desc:"Anti-Gravity suspension system, hipbelt pockets, integrated raincover."},
+  {id:6,name:"Peloton Bike+ with 24in Screen",price:2445.00,oldPrice:2895.00,rating:4.5,orders:55,ship:"Free Shipping",verified:true,brand:"Peloton",feat:"Auto-Resistance",img:"8_1",desc:"24 inch rotating HD screen, auto resistance, Apple GymKit, 10000 plus classes."},
+  {id:7,name:"Salomon X Ultra 4 GTX Hiking Shoes",price:159.00,oldPrice:190.00,rating:4.5,orders:320,ship:"Free Shipping",verified:true,brand:"Salomon",feat:"GORE-TEX",img:"image_26",desc:"Gore-Tex waterproof membrane, Contagrip MA outsole, quicklace system."},
+  {id:8,name:"Patagonia Black Hole 30L Backpack",price:129.00,oldPrice:null,rating:4.5,orders:440,ship:"Free Shipping",verified:true,brand:"Patagonia",feat:"Recycled",img:"image_26",desc:"Made from 100 percent recycled materials, water-resistant, padded laptop sleeve."},
+  {id:9,name:"TRX HOME2 Suspension Trainer",price:199.00,oldPrice:250.00,rating:4.5,orders:280,ship:"Free Shipping",verified:true,brand:"TRX",feat:"300 Exercises",img:"image_33",desc:"Full body workout system, over 300 exercises, door anchor included, video access."},
+  {id:10,name:"Spalding NBA Official Game Ball",price:169.00,oldPrice:200.00,rating:5.0,orders:190,ship:"Free Shipping",verified:true,brand:"Spalding",feat:"NBA Official",img:"image_33",desc:"Full-grain Horween leather, NeverFlat technology, official NBA game ball."},
+  {id:11,name:"Garmin Edge 1040 Solar Bike Computer",price:649.00,oldPrice:750.00,rating:4.5,orders:75,ship:"Free Shipping",verified:true,brand:"Garmin",feat:"Solar GPS",img:"image_86",desc:"Solar charging, touchscreen, 45 hour GPS battery life, Strava Live Segments."},
+  {id:12,name:"Coleman Sundome 4-Person Tent",price:89.00,oldPrice:110.00,rating:4.0,orders:780,ship:"Free Shipping",verified:true,brand:"Coleman",feat:"WeatherTec",img:"image_33",desc:"WeatherTec patented system, 2 doors and windows, quick 10 minute setup."},
+  {id:13,name:"Wilson Clash 100 V2 Tennis Racquet",price:219.00,oldPrice:260.00,rating:4.5,orders:130,ship:"Free Shipping",verified:true,brand:"Wilson",feat:"FreeFlex",img:"image_33",desc:"FreeFlex and StableSmart technology, 280g, 4-1/4 grip size. Comes pre-strung."},
+  {id:14,name:"Nike React Infinity Run FK 4 Shoes",price:159.00,oldPrice:null,rating:4.5,orders:540,ship:"Free Shipping",verified:true,brand:"Nike",feat:"React Foam",img:"image_26",desc:"Nike React foam midsole, Flyknit upper, wider base for injury reduction, 8mm drop."},
+  {id:15,name:"Bowflex SelectTech 552 Dumbbell Pair",price:429.00,oldPrice:529.00,rating:5.0,orders:165,ship:"Free Shipping",verified:true,brand:"Bowflex",feat:"2-52.5lbs",img:"image_33",desc:"Dial selector replaces 15 sets of weights, 2 to 52.5lb per dumbbell."},
+  {id:16,name:"Black Diamond Spot 400 Headlamp",price:39.00,oldPrice:null,rating:4.5,orders:860,ship:"Free Shipping",verified:true,brand:"Black Diamond",feat:"IPX8",img:"image_86",desc:"400 lumens, IPX8 waterproof rating, red night vision mode, PowerTap Technology."},
+];
+const brandOpts=[...new Set(PRODS.map(p=>p.brand))];
+const featOpts=[...new Set(PRODS.map(p=>p.feat))];
+let selBrands=[];let selFeats=[];let selRatings=[];let minP=null,maxP=null;let vm='grid';let pg=1,perPg=9;let wl=[];
+const ratingOpts=[5,4,3,2];
+document.addEventListener('DOMContentLoaded',()=>{renderHeader();renderFooter();buildSidebar();applyF();});
+function buildSidebar(){document.getElementById('sidebar').innerHTML=sb('Brands',brandOpts.map(o=>`<label class="chk-row"><input type="checkbox" ${selBrands.includes(o)?'checked':''} onchange="toggle(selBrands,'${o}');pg=1;applyF()" style="accent-color:#15803d"/>${o}</label>`).join(''))+sb('Features',featOpts.map(o=>`<label class="chk-row"><input type="checkbox" ${selFeats.includes(o)?'checked':''} onchange="toggle(selFeats,'${o}');pg=1;applyF()" style="accent-color:#15803d"/>${o}</label>`).join(''))+`<div class="sb-section"><div class="sb-title">Price range</div><div class="price-inputs"><input type="number" id="min-p" placeholder="Min" value="${minP||''}"/><input type="number" id="max-p" placeholder="Max" value="${maxP||''}"/></div><button class="apply-btn" onclick="applyPrice()">Apply</button></div>`+sb('Ratings',ratingOpts.map(r=>`<label class="chk-row"><input type="checkbox" ${selRatings.includes(r)?'checked':''} onchange="toggleR(${r})" style="accent-color:#15803d"/>${stars(r,11)} <span style="font-size:11px;color:#888">${r}.0+</span></label>`).join(''));}
+function sb(t,c){return`<div class="sb-section"><div class="sb-title">${t}</div>${c}</div>`;}
+function toggle(arr,v){const i=arr.indexOf(v);i>-1?arr.splice(i,1):arr.push(v);}
+function toggleR(r){toggle(selRatings,r);pg=1;applyF();}
+function applyPrice(){minP=document.getElementById('min-p')?.value?+document.getElementById('min-p').value:null;maxP=document.getElementById('max-p')?.value?+document.getElementById('max-p').value:null;pg=1;applyF();}
+function getFiltered(){let p=[...PRODS];if(document.getElementById('ver-only')?.checked)p=p.filter(x=>x.verified);if(selBrands.length)p=p.filter(x=>selBrands.includes(x.brand));if(selFeats.length)p=p.filter(x=>selFeats.includes(x.feat));if(selRatings.length)p=p.filter(x=>selRatings.some(r=>x.rating>=r));if(minP!==null)p=p.filter(x=>x.price>=minP);if(maxP!==null)p=p.filter(x=>x.price<=maxP);const sort=document.getElementById('sort-sel')?.value||'Featured';if(sort==='Price: Low to High')p.sort((a,b)=>a.price-b.price);if(sort==='Price: High to Low')p.sort((a,b)=>b.price-a.price);if(sort==='Most Orders')p.sort((a,b)=>b.orders-a.orders);return p;}
+function applyF(){buildSidebar();const tags=[...selBrands.map(b=>{return{l:b,t:'brand'}}),...selFeats.map(f=>{return{l:f,t:'feat'}}),...selRatings.map(r=>{return{l:r+' star',t:'rating'}})];document.getElementById('tags-row').innerHTML=tags.map(t=>`<span class="ftag">${t.l}<button onclick="rmTag('${t.t}','${t.l}')">x</button></span>`).join('')+(tags.length?`<button class="clr-all" onclick="clearF()">Clear all filter</button>`:'');const filtered=getFiltered();document.getElementById('cnt').textContent=filtered.length;const total=Math.max(1,Math.ceil(filtered.length/perPg));if(pg>total)pg=total;const paged=filtered.slice((pg-1)*perPg,pg*perPg);const area=document.getElementById('products-area');if(vm==='grid'){area.innerHTML=`<div class="products-grid">${paged.map(p=>`<div class="p-card" onclick="window.location.href='details.html'"><div class="pimg"><img src="${gi(p.img)}" alt="${p.name}"/><button class="wish" onclick="event.stopPropagation();toggleWL(${p.id})"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${wl.includes(p.id)?'#ef4444':'none'}" stroke="${wl.includes(p.id)?'#ef4444':'#ccc'}" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg></button></div><div class="p-prices"><span class="p-main-price">$${p.price.toFixed(2)}</span>${p.oldPrice?`<span class="p-old-price">$${p.oldPrice.toFixed(2)}</span>`:''}</div><div class="p-stars">${stars(p.rating)}<span>${p.rating}</span>${p.verified?'<span style="color:#15803d;font-size:10px;margin-left:4px">&#10003; Verified</span>':''}</div><p class="p-name">${p.name}</p><p style="font-size:10px;color:#aaa;margin-top:3px">${p.orders} orders &middot; ${p.ship}</p></div>`).join('')}</div>`;}else{area.innerHTML=`<div class="products-list">${paged.map(p=>`<div class="lcard" onclick="window.location.href='details.html'"><img src="${gi(p.img)}" alt="${p.name}"/><div class="lcard-info"><div class="lcard-top"><span class="lcard-name">${p.name}</span></div><div class="lcard-prices"><span class="lcard-price">$${p.price.toFixed(2)}</span>${p.oldPrice?`<span class="lcard-old">$${p.oldPrice.toFixed(2)}</span>`:''}</div><div class="lcard-meta">${stars(p.rating)}<span>${p.rating}</span>&middot;<span>${p.orders} orders</span>&middot;<span class="lcard-ship">${p.ship}</span>${p.verified?'&middot;<span style="color:#15803d;font-weight:500">&#10003; Verified</span>':''}</div><p class="lcard-desc">${p.desc}</p><div style="display:flex;gap:6px;margin-top:8px"><span style="background:#f0f7ff;color:#15803d;font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500">${p.brand}</span><span style="background:#f5f5f5;color:#666;font-size:10px;padding:2px 8px;border-radius:20px">${p.feat}</span></div></div></div>`).join('')}</div>`;}renderPager('pager',pg,total,'goP');}
+function goP(n){pg=n;applyF();window.scrollTo(0,200);}
+function setV(v){vm=v;document.getElementById('gbtn').classList.toggle('on',v==='grid');document.getElementById('lbtn').classList.toggle('on',v==='list');applyF();}
+function toggleWL(id){const i=wl.indexOf(id);i>-1?wl.splice(i,1):wl.push(id);applyF();}
+function rmTag(t,l){if(t==='brand'){const i=selBrands.indexOf(l);if(i>-1)selBrands.splice(i,1);}if(t==='feat'){const i=selFeats.indexOf(l);if(i>-1)selFeats.splice(i,1);}if(t==='rating'){const r=parseInt(l);const i=selRatings.indexOf(r);if(i>-1)selRatings.splice(i,1);}pg=1;applyF();}
+function clearF(){selBrands=[];selFeats=[];selRatings=[];pg=1;applyF();}
+</script>
+</body>
+</html>

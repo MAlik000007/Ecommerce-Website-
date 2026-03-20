@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Brand — Browse Products</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<div id="header"></div>
+
+<div class="page-wrap">
+  <div class="breadcrumb">
+    <span onclick="window.location.href='../index.html'">Home</span><span class="sep">›</span>
+    <span>Clothings</span><span class="sep">›</span>
+    <span>Men's wear</span><span class="sep">›</span>
+    <span class="cur">Summer clothing</span>
+  </div>
+  <div class="listing-layout">
+    <aside class="sidebar" id="lv-sidebar"></aside>
+    <div class="listing-main">
+      <div class="toolbar">
+        <p class="toolbar-info"><strong id="lv-cnt">6</strong> items in <strong>Mobile accessory</strong></p>
+        <div class="toolbar-right">
+          <label style="display:flex;align-items:center;gap:5px;font-size:12px;color:#666;cursor:pointer">
+            <input type="checkbox" id="lv-ver" onchange="lvApply()" style="accent-color:#0d6efd"/>
+            Verified only
+          </label>
+          <select class="sort-sel" onchange="lvApply()"><option>Featured</option><option>Price: Low to High</option><option>Price: High to Low</option></select>
+          <div class="view-btns">
+            <button class="vbtn" id="lv-gbtn" onclick="lvSetV('grid')" title="Grid">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.25 2A2.25 2.25 0 0 0 2 4.25v2.5A2.25 2.25 0 0 0 4.25 9h2.5A2.25 2.25 0 0 0 9 6.75v-2.5A2.25 2.25 0 0 0 6.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 2 13.25v2.5A2.25 2.25 0 0 0 4.25 18h2.5A2.25 2.25 0 0 0 9 15.75v-2.5A2.25 2.25 0 0 0 6.75 11h-2.5Zm9-9A2.25 2.25 0 0 0 11 4.25v2.5A2.25 2.25 0 0 0 13.25 9h2.5A2.25 2.25 0 0 0 18 6.75v-2.5A2.25 2.25 0 0 0 15.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 11 13.25v2.5A2.25 2.25 0 0 0 13.25 18h2.5A2.25 2.25 0 0 0 18 15.75v-2.5A2.25 2.25 0 0 0 15.75 11h-2.5Z" clip-rule="evenodd"/></svg>
+            </button>
+            <button class="vbtn on" id="lv-lbtn" onclick="lvSetV('list')" title="List">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 4.75A.75.75 0 0 1 2.75 4h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 4.75Zm0 10.5a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75ZM2 10a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 10Z" clip-rule="evenodd"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div id="lv-area"></div>
+      <div class="pager" id="lv-pager"></div>
+    </div>
+  </div>
+</div>
+
+<div id="footer"></div>
+<script src="../assets/images.js"></script>
+<script src="../js/shared.js"></script>
+<script>
+let lvVm='list',lvPg=1,lvPerPg=10,lvWl=[];
+let lvMinP=null,lvMaxP=null,lvVerOnly=false;
+const bOpts=['Samsung','Apple','Huawei','Pocco','Lenovo'];
+const fOpts=['Metallic','Plastic cover','8GB Ram','Super power','Large Memory'];
+const cOpts=['Mobile accessory','Electronics','Smartphones','Modern tech'];
+const condOpts=['Any','Refurbished','Brand new','Old items'];
+const rOpts=[5,4,3,2];
+
+document.addEventListener('DOMContentLoaded',()=>{
+  renderHeader();renderFooter();
+  buildSB();lvApply();
+});
+
+function buildSB(){
+  document.getElementById('lv-sidebar').innerHTML=`
+    ${sbS('Category',cOpts.map(o=>`<label class="chk-row"><input type="checkbox" style="accent-color:#0d6efd"/>${o}</label>`).join(''))}
+    ${sbS('Brands',bOpts.map(o=>`<label class="chk-row"><input type="checkbox" style="accent-color:#0d6efd"/>${o}</label>`).join(''))}
+    ${sbS('Features',fOpts.map(o=>`<label class="chk-row"><input type="checkbox" style="accent-color:#0d6efd"/>${o}</label>`).join(''))}
+    <div class="sb-section">
+      <div class="sb-title">Price range</div>
+      <div class="price-inputs">
+        <input type="number" id="lv-min" placeholder="Min"/>
+        <input type="number" id="lv-max" placeholder="Max"/>
+      </div>
+      <button class="apply-btn" onclick="lvApplyP()">Apply</button>
+    </div>
+    ${sbS('Condition',condOpts.map(o=>`<label class="chk-row"><input type="radio" name="lvcond" ${o==='Any'?'checked':''} style="accent-color:#0d6efd"/>${o}</label>`).join(''))}
+    ${sbS('Ratings',rOpts.map(r=>`<label class="chk-row"><input type="checkbox" style="accent-color:#0d6efd"/>${stars(r,11)}</label>`).join(''))}`;
+}
+function sbS(t,c){return`<div class="sb-section"><div class="sb-title">${t}</div>${c}</div>`;}
+function lvApplyP(){
+  lvMinP=document.getElementById('lv-min')?.value?+document.getElementById('lv-min').value:null;
+  lvMaxP=document.getElementById('lv-max')?.value?+document.getElementById('lv-max').value:null;
+  lvPg=1;lvApply();
+}
+function lvGetF(){
+  let p=[...LP];
+  lvVerOnly=document.getElementById('lv-ver')?.checked||false;
+  if(lvVerOnly)p=p.filter(x=>x.verified);
+  if(lvMinP!==null)p=p.filter(x=>x.price>=lvMinP);
+  if(lvMaxP!==null)p=p.filter(x=>x.price<=lvMaxP);
+  return p;
+}
+function lvApply(){
+  const prods=lvGetF();
+  document.getElementById('lv-cnt').textContent=prods.length;
+  const total=Math.max(1,Math.ceil(prods.length/lvPerPg));
+  if(lvPg>total)lvPg=total;
+  const paged=prods.slice((lvPg-1)*lvPerPg,lvPg*lvPerPg);
+  const area=document.getElementById('lv-area');
+  if(lvVm==='list'){
+    area.innerHTML=`<div class="products-list">${paged.map(p=>`
+      <div class="lcard">
+        <img src="${gi(p.img)}" alt="${p.name}"/>
+        <div class="lcard-info">
+          <div class="lcard-top">
+            <span class="lcard-name">${p.name}</span>
+            <button onclick="lvToggleWL(${p.id})" style="background:none;border:none;cursor:pointer">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${lvWl.includes(p.id)?'#ef4444':'none'}" stroke="${lvWl.includes(p.id)?'#ef4444':'#ccc'}" stroke-width="1.5" style="width:18px;height:18px"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+            </button>
+          </div>
+          <div class="lcard-prices"><span class="lcard-price">$${p.price.toFixed(2)}</span>${p.oldPrice?`<span class="lcard-old">$${p.oldPrice.toFixed(2)}</span>`:''}</div>
+          <div class="lcard-meta">${stars(p.rating)}<span>${p.rating}</span>·<span>${p.orders} orders</span>·<span class="lcard-ship">${p.ship}</span></div>
+          <p class="lcard-desc">${p.desc}</p>
+          <button class="view-link" onclick="window.location.href='details.html'">View details</button>
+        </div>
+      </div>`).join('')}</div>`;
+  } else {
+    area.innerHTML=`<div class="products-grid">${paged.map(p=>`
+      <div class="p-card" onclick="window.location.href='details.html'">
+        <div class="pimg">
+          <img src="${gi(p.img)}" alt="${p.name}"/>
+          <button class="wish" onclick="event.stopPropagation();lvToggleWL(${p.id})">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${lvWl.includes(p.id)?'#ef4444':'none'}" stroke="${lvWl.includes(p.id)?'#ef4444':'#ccc'}" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+          </button>
+        </div>
+        <div class="p-prices"><span class="p-main-price">$${p.price.toFixed(2)}</span></div>
+        <div class="p-stars">${stars(p.rating)}<span>${p.orders} orders</span></div>
+        <p class="p-name">${p.name}</p>
+        <button class="view-link" onclick="event.stopPropagation();window.location.href='details.html'">View details</button>
+      </div>`).join('')}</div>`;
+  }
+  renderPager('lv-pager',lvPg,total,'lvGoP');
+}
+function lvGoP(n){lvPg=n;lvApply();window.scrollTo(0,200);}
+function lvSetV(v){
+  lvVm=v;
+  document.getElementById('lv-gbtn').classList.toggle('on',v==='grid');
+  document.getElementById('lv-lbtn').classList.toggle('on',v==='list');
+  lvApply();
+}
+function lvToggleWL(id){const i=lvWl.indexOf(id);i>-1?lvWl.splice(i,1):lvWl.push(id);lvApply();}
+</script>
+</body>
+</html>

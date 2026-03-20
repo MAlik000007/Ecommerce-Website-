@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Brand — Machinery Tools</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<style>
+.cat-hero{background:linear-gradient(135deg,#18181b 0%,#27272a 60%,#3f3f46 100%);border-radius:6px;padding:32px 36px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;overflow:hidden}
+.cat-hero-text h1{font-size:28px;font-weight:700;color:#fff;margin-bottom:6px}
+.cat-hero-text p{font-size:13px;color:rgba(255,255,255,.72);max-width:380px;line-height:1.7}
+.cat-hero-stats{display:flex;gap:24px;margin-top:18px}
+.hstat b{display:block;font-size:18px;font-weight:700;color:#fff}
+.hstat span{font-size:11px;color:rgba(255,255,255,.55)}
+.cat-hero-badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:14px 20px;color:#fff;font-size:13px;flex-shrink:0;line-height:1.8}
+.subcats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+.subcat-card{background:#fff;border:1px solid #f0f0f0;border-radius:6px;padding:16px 12px;text-align:center;cursor:pointer;transition:all .15s}
+.subcat-card:hover,.subcat-card.active{border-color:#71717a}
+.subcat-icon{font-size:22px;margin-bottom:8px}
+.subcat-name{font-size:12px;font-weight:600;color:#333}
+.subcat-count{font-size:11px;color:#aaa;margin-top:2px}
+</style>
+</head>
+<body>
+<div id="header"></div>
+<div class="page-wrap">
+  <div class="breadcrumb">
+    <span onclick="window.location.href='../index.html'">Home</span><span class="sep">›</span>
+    <span class="cur">Machinery Tools</span>
+  </div>
+  <div class="cat-hero">
+    <div class="cat-hero-text">
+      <h1>⚙️ Machinery Tools</h1>
+      <p>Industrial machinery, CNC equipment, hydraulics, compressors and fabrication tools. Trade accounts and volume discounts available.</p>
+      <div class="cat-hero-stats">
+        <div class="hstat"><b>16+</b><span>Products shown</span></div>
+        <div class="hstat"><b>Verified</b><span>Suppliers</span></div>
+        <div class="hstat"><b>Fast</b><span>Worldwide delivery</span></div>
+      </div>
+    </div>
+    <div class="cat-hero-badge">🏭 Trade accounts<br>Net 30 payment<br>On-site delivery</div>
+  </div>
+  <div class="subcats"><div class="subcat-card active"><div class="subcat-icon">🔩</div><div class="subcat-name">CNC Machines</div><div class="subcat-count">340</div></div><div class="subcat-card"><div class="subcat-icon">💨</div><div class="subcat-name">Compressors</div><div class="subcat-count">280</div></div><div class="subcat-card"><div class="subcat-icon">🔥</div><div class="subcat-name">Welding</div><div class="subcat-count">420</div></div><div class="subcat-card"><div class="subcat-icon">🏗️</div><div class="subcat-name">Lifts & Cranes</div><div class="subcat-count">190</div></div><div class="subcat-card"><div class="subcat-icon">⚙️</div><div class="subcat-name">Hydraulics</div><div class="subcat-count">260</div></div></div>
+  <div class="listing-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="listing-main">
+      <div class="toolbar">
+        <p class="toolbar-info"><strong id="cnt">16</strong> items in <strong>Machinery Tools</strong></p>
+        <div class="toolbar-right">
+          <label style="display:flex;align-items:center;gap:5px;font-size:12px;color:#666;cursor:pointer">
+            <input type="checkbox" id="ver-only" onchange="applyF()" style="accent-color:#71717a"/>Verified only
+          </label>
+          <select class="sort-sel" id="sort-sel" onchange="applyF()">
+            <option>Featured</option><option>Price: Low to High</option><option>Price: High to Low</option><option>Most Orders</option>
+          </select>
+          <div class="view-btns">
+            <button class="vbtn on" id="gbtn" onclick="setV('grid')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.25 2A2.25 2.25 0 0 0 2 4.25v2.5A2.25 2.25 0 0 0 4.25 9h2.5A2.25 2.25 0 0 0 9 6.75v-2.5A2.25 2.25 0 0 0 6.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 2 13.25v2.5A2.25 2.25 0 0 0 4.25 18h2.5A2.25 2.25 0 0 0 9 15.75v-2.5A2.25 2.25 0 0 0 6.75 11h-2.5Zm9-9A2.25 2.25 0 0 0 11 4.25v2.5A2.25 2.25 0 0 0 13.25 9h2.5A2.25 2.25 0 0 0 18 6.75v-2.5A2.25 2.25 0 0 0 15.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 11 13.25v2.5A2.25 2.25 0 0 0 13.25 18h2.5A2.25 2.25 0 0 0 18 15.75v-2.5A2.25 2.25 0 0 0 15.75 11h-2.5Z" clip-rule="evenodd"/></svg></button>
+            <button class="vbtn" id="lbtn" onclick="setV('list')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 4.75A.75.75 0 0 1 2.75 4h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 4.75Zm0 10.5a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75ZM2 10a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 10Z" clip-rule="evenodd"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="tags-row" id="tags-row"></div>
+      <div id="products-area"></div>
+      <div class="pager" id="pager"></div>
+    </div>
+  </div>
+</div>
+<div id="footer"></div>
+<script src="../assets/images.js"></script>
+<script src="../js/shared.js"></script>
+<script>
+const PRODS=[
+  {id:1,name:"Trumpf TruLaser 3030 4kW Fiber Laser Cutter",price:85000.00,oldPrice:null,rating:5.0,orders:8,ship:"POA",verified:true,brand:"Trumpf",feat:"4kW Fiber",img:"image_33",desc:"4kW fiber laser, 3000x1500mm cutting bed, 40m per min max speed, auto loading."},
+  {id:2,name:"Haas VF-2 Vertical Machining Centre",price:69000.00,oldPrice:null,rating:4.5,orders:12,ship:"POA",verified:true,brand:"Haas",feat:"CNC VMC",img:"image_33",desc:"762x406x508mm travels, 8100 RPM, 24+1 ATC, 30kW spindle, Haas control system."},
+  {id:3,name:"Atlas Copco GA37VSD+ Air Compressor",price:14500.00,oldPrice:null,rating:5.0,orders:18,ship:"Free Delivery",verified:true,brand:"Atlas Copco",feat:"37kW VSD",img:"image_86",desc:"37kW variable speed drive, 6.27-7.34m3/min output, IE4 motor, integrated dryer."},
+  {id:4,name:"Lincoln Electric Aspect 375 TIG Welder",price:3200.00,oldPrice:3800.00,rating:5.0,orders:28,ship:"Free Shipping",verified:true,brand:"Lincoln",feat:"375A AC DC",img:"image_33",desc:"375A AC/DC TIG welding, 230V input, advanced waveform control, Arc Sense Technology."},
+  {id:5,name:"Fronius TransPulse Synergic 4000 MIG",price:4800.00,oldPrice:5500.00,rating:4.5,orders:15,ship:"Free Delivery",verified:true,brand:"Fronius",feat:"400A MIG",img:"image_33",desc:"400A digital MIG/MAG welder, Synergic push-pull, CMT process, JobMaster controller."},
+  {id:6,name:"Enerpac RC-256 Hydraulic Cylinder",price:620.00,oldPrice:750.00,rating:4.5,orders:44,ship:"Free Shipping",verified:true,brand:"Enerpac",feat:"250kN 156mm",img:"image_86",desc:"250kN capacity, 156mm stroke, CR-400 coupler included, ISO 6020-2 compliant."},
+  {id:7,name:"Snap-on WA 200 4-Wheel Alignment Machine",price:22000.00,oldPrice:null,rating:4.5,orders:6,ship:"POA",verified:true,brand:"Snap-on",feat:"4-Wheel Laser",img:"image_33",desc:"4-wheel alignment system, 14 inch wireless sensors, 22 inch HD display, 3D measurement."},
+  {id:8,name:"JET JMD-18 Mill Drill Machine",price:1890.00,oldPrice:2200.00,rating:4.5,orders:22,ship:"Free Delivery",verified:true,brand:"JET",feat:"12-Speed",img:"image_33",desc:"12-speed, 1HP motor, R-8 spindle taper, 406x150mm table, DRO ready for upgrade."},
+  {id:9,name:"Festo DSBG-100-320 Pneumatic Cylinder",price:189.00,oldPrice:null,rating:4.5,orders:65,ship:"Free Shipping",verified:true,brand:"Festo",feat:"ISO 15552",img:"image_86",desc:"100mm bore, 320mm stroke, ISO 15552 double acting, NAMUR pilot valve ports."},
+  {id:10,name:"Graco King 45:1 Airless Paint Sprayer",price:5200.00,oldPrice:6000.00,rating:5.0,orders:9,ship:"Free Delivery",verified:true,brand:"Graco",feat:"45:1 Ratio",img:"image_33",desc:"45:1 pump ratio, 3.1L per min flow, 345 bar max pressure, NXT motor, remote control."},
+  {id:11,name:"Hypertherm Powermax45 SYNC Plasma Cutter",price:2100.00,oldPrice:2500.00,rating:5.0,orders:19,ship:"Free Shipping",verified:true,brand:"Hypertherm",feat:"45A",img:"image_33",desc:"45A output, cuts up to 16mm steel, 25mm severance, SYNC smart cartridge technology."},
+  {id:12,name:"Vestil EH-60-48-24 Electric Pallet Jack",price:4800.00,oldPrice:5500.00,rating:4.5,orders:11,ship:"POA",verified:true,brand:"Vestil",feat:"6000lb Electric",img:"image_33",desc:"6000lb capacity, 48x24 inch forks, 24V DC drive, 24 hour charge time, 3-year warranty."},
+  {id:13,name:"Teclast Grade A Surface Plate 600x400mm",price:890.00,oldPrice:null,rating:4.5,orders:30,ship:"Free Shipping",verified:true,brand:"Teclast",feat:"Grade A",img:"image_86",desc:"Grade A accuracy plus or minus 3 micron, lapping-finished granite, 600x400x100mm."},
+  {id:14,name:"Doosan DNM 4500 5-Axis Machining Centre",price:95000.00,oldPrice:null,rating:4.5,orders:4,ship:"POA",verified:true,brand:"Doosan",feat:"5-Axis",img:"image_33",desc:"Full 5-axis simultaneous, 12000rpm spindle, 630x530x510mm travels, thermal compensation."},
+  {id:15,name:"Busch Cobra RC 0300 Vacuum Pump",price:8400.00,oldPrice:null,rating:4.5,orders:7,ship:"Free Delivery",verified:true,brand:"Busch",feat:"300m3/h",img:"image_86",desc:"300m3/h capacity, oil-lubricated rotary screw technology, 0.1mbar ultimate vacuum."},
+  {id:16,name:"Ridgid 918-I Electric Roll Groover",price:3200.00,oldPrice:3800.00,rating:4.5,orders:13,ship:"Free Shipping",verified:true,brand:"Ridgid",feat:"2-8in Pipe",img:"image_33",desc:"Grooves 2 to 8 inch pipe, 60A motor, automatic advancement, Victaulic and AGS compatible."},
+];
+const brandOpts=[...new Set(PRODS.map(p=>p.brand))];
+const featOpts=[...new Set(PRODS.map(p=>p.feat))];
+let selBrands=[];let selFeats=[];let selRatings=[];let minP=null,maxP=null;let vm='grid';let pg=1,perPg=9;let wl=[];
+const ratingOpts=[5,4,3,2];
+document.addEventListener('DOMContentLoaded',()=>{renderHeader();renderFooter();buildSidebar();applyF();});
+function buildSidebar(){document.getElementById('sidebar').innerHTML=sb('Brands',brandOpts.map(o=>`<label class="chk-row"><input type="checkbox" ${selBrands.includes(o)?'checked':''} onchange="toggle(selBrands,'${o}');pg=1;applyF()" style="accent-color:#71717a"/>${o}</label>`).join(''))+sb('Features',featOpts.map(o=>`<label class="chk-row"><input type="checkbox" ${selFeats.includes(o)?'checked':''} onchange="toggle(selFeats,'${o}');pg=1;applyF()" style="accent-color:#71717a"/>${o}</label>`).join(''))+`<div class="sb-section"><div class="sb-title">Price range</div><div class="price-inputs"><input type="number" id="min-p" placeholder="Min" value="${minP||''}"/><input type="number" id="max-p" placeholder="Max" value="${maxP||''}"/></div><button class="apply-btn" onclick="applyPrice()">Apply</button></div>`+sb('Ratings',ratingOpts.map(r=>`<label class="chk-row"><input type="checkbox" ${selRatings.includes(r)?'checked':''} onchange="toggleR(${r})" style="accent-color:#71717a"/>${stars(r,11)} <span style="font-size:11px;color:#888">${r}.0+</span></label>`).join(''));}
+function sb(t,c){return`<div class="sb-section"><div class="sb-title">${t}</div>${c}</div>`;}
+function toggle(arr,v){const i=arr.indexOf(v);i>-1?arr.splice(i,1):arr.push(v);}
+function toggleR(r){toggle(selRatings,r);pg=1;applyF();}
+function applyPrice(){minP=document.getElementById('min-p')?.value?+document.getElementById('min-p').value:null;maxP=document.getElementById('max-p')?.value?+document.getElementById('max-p').value:null;pg=1;applyF();}
+function getFiltered(){let p=[...PRODS];if(document.getElementById('ver-only')?.checked)p=p.filter(x=>x.verified);if(selBrands.length)p=p.filter(x=>selBrands.includes(x.brand));if(selFeats.length)p=p.filter(x=>selFeats.includes(x.feat));if(selRatings.length)p=p.filter(x=>selRatings.some(r=>x.rating>=r));if(minP!==null)p=p.filter(x=>x.price>=minP);if(maxP!==null)p=p.filter(x=>x.price<=maxP);const sort=document.getElementById('sort-sel')?.value||'Featured';if(sort==='Price: Low to High')p.sort((a,b)=>a.price-b.price);if(sort==='Price: High to Low')p.sort((a,b)=>b.price-a.price);if(sort==='Most Orders')p.sort((a,b)=>b.orders-a.orders);return p;}
+function applyF(){buildSidebar();const tags=[...selBrands.map(b=>{return{l:b,t:'brand'}}),...selFeats.map(f=>{return{l:f,t:'feat'}}),...selRatings.map(r=>{return{l:r+' star',t:'rating'}})];document.getElementById('tags-row').innerHTML=tags.map(t=>`<span class="ftag">${t.l}<button onclick="rmTag('${t.t}','${t.l}')">x</button></span>`).join('')+(tags.length?`<button class="clr-all" onclick="clearF()">Clear all filter</button>`:'');const filtered=getFiltered();document.getElementById('cnt').textContent=filtered.length;const total=Math.max(1,Math.ceil(filtered.length/perPg));if(pg>total)pg=total;const paged=filtered.slice((pg-1)*perPg,pg*perPg);const area=document.getElementById('products-area');if(vm==='grid'){area.innerHTML=`<div class="products-grid">${paged.map(p=>`<div class="p-card" onclick="window.location.href='details.html'"><div class="pimg"><img src="${gi(p.img)}" alt="${p.name}"/><button class="wish" onclick="event.stopPropagation();toggleWL(${p.id})"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${wl.includes(p.id)?'#ef4444':'none'}" stroke="${wl.includes(p.id)?'#ef4444':'#ccc'}" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg></button></div><div class="p-prices"><span class="p-main-price">$${p.price.toFixed(2)}</span>${p.oldPrice?`<span class="p-old-price">$${p.oldPrice.toFixed(2)}</span>`:''}</div><div class="p-stars">${stars(p.rating)}<span>${p.rating}</span>${p.verified?'<span style="color:#71717a;font-size:10px;margin-left:4px">&#10003; Verified</span>':''}</div><p class="p-name">${p.name}</p><p style="font-size:10px;color:#aaa;margin-top:3px">${p.orders} orders &middot; ${p.ship}</p></div>`).join('')}</div>`;}else{area.innerHTML=`<div class="products-list">${paged.map(p=>`<div class="lcard" onclick="window.location.href='details.html'"><img src="${gi(p.img)}" alt="${p.name}"/><div class="lcard-info"><div class="lcard-top"><span class="lcard-name">${p.name}</span></div><div class="lcard-prices"><span class="lcard-price">$${p.price.toFixed(2)}</span>${p.oldPrice?`<span class="lcard-old">$${p.oldPrice.toFixed(2)}</span>`:''}</div><div class="lcard-meta">${stars(p.rating)}<span>${p.rating}</span>&middot;<span>${p.orders} orders</span>&middot;<span class="lcard-ship">${p.ship}</span>${p.verified?'&middot;<span style="color:#71717a;font-weight:500">&#10003; Verified</span>':''}</div><p class="lcard-desc">${p.desc}</p><div style="display:flex;gap:6px;margin-top:8px"><span style="background:#f0f7ff;color:#71717a;font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500">${p.brand}</span><span style="background:#f5f5f5;color:#666;font-size:10px;padding:2px 8px;border-radius:20px">${p.feat}</span></div></div></div>`).join('')}</div>`;}renderPager('pager',pg,total,'goP');}
+function goP(n){pg=n;applyF();window.scrollTo(0,200);}
+function setV(v){vm=v;document.getElementById('gbtn').classList.toggle('on',v==='grid');document.getElementById('lbtn').classList.toggle('on',v==='list');applyF();}
+function toggleWL(id){const i=wl.indexOf(id);i>-1?wl.splice(i,1):wl.push(id);applyF();}
+function rmTag(t,l){if(t==='brand'){const i=selBrands.indexOf(l);if(i>-1)selBrands.splice(i,1);}if(t==='feat'){const i=selFeats.indexOf(l);if(i>-1)selFeats.splice(i,1);}if(t==='rating'){const r=parseInt(l);const i=selRatings.indexOf(r);if(i>-1)selRatings.splice(i,1);}pg=1;applyF();}
+function clearF(){selBrands=[];selFeats=[];selRatings=[];pg=1;applyF();}
+</script>
+</body>
+</html>

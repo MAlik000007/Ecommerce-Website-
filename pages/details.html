@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Brand — Product Details</title>
+<link rel="stylesheet" href="../css/style.css"/>
+</head>
+<body>
+<div id="header"></div>
+<div class="page-wrap">
+
+  <div class="breadcrumb">
+    <span onclick="window.location.href='../index.html'">Home</span><span class="sep">›</span>
+    <span>Clothings</span><span class="sep">›</span>
+    <span>Men's wear</span><span class="sep">›</span>
+    <span class="cur">Summer clothing</span>
+  </div>
+
+  <!-- TOP SECTION -->
+  <div class="details-wrap">
+    <!-- Gallery -->
+    <div class="gallery-col">
+      <div class="gallery-main"><img id="main-img" src="" alt="product"/></div>
+      <div class="thumb-row" id="thumb-row"></div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="prod-col">
+      <div class="in-stock">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>
+        In stock
+      </div>
+      <h1 class="prod-title">Mens Long Sleeve T-shirt Cotton Base Layer Slim Muscle</h1>
+      <div class="rating-row">
+        <span id="d-stars"></span>
+        <span class="rating-score">9.3</span>
+        <span>32 reviews</span>
+        <span>·</span>
+        <span>154 sold</span>
+      </div>
+      <div class="tiers" id="tiers"></div>
+      <div class="specs-grid">
+        <div class="srow"><span class="slabel">Price:</span><span class="sval">Negotiable</span></div>
+        <div class="srow"><span class="slabel">Type:</span><span class="sval">Classic shoes</span></div>
+        <div class="srow"><span class="slabel">Material:</span><span class="sval">Plastic material</span></div>
+        <div class="srow"><span class="slabel">Design:</span><span class="sval">Modern nice</span></div>
+        <div class="srow"><span class="slabel">Customization:</span><span class="sval">Customized logo and design custom packages</span></div>
+        <div class="srow"><span class="slabel">Protection:</span><span class="sval">Refund Policy</span></div>
+        <div class="srow"><span class="slabel">Warranty:</span><span class="sval">2 years full warranty</span></div>
+      </div>
+    </div>
+
+    <!-- Supplier card -->
+    <div class="sup-card">
+      <div class="s-row">
+        <div class="sup-avatar">R</div>
+        <div><div class="sup-lbl">Supplier</div><div class="sup-name">Guanjoi Trading LLC</div></div>
+      </div>
+      <div class="sup-meta">
+        <div class="mrow"><img src="https://flagcdn.com/w20/de.png" alt="DE"/> Germany, Berlin</div>
+        <div class="mrow">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.403 12.652a3 3 0 0 0 0-5.304 3 3 0 0 0-3.75-3.751 3 3 0 0 0-5.305 0 3 3 0 0 0-3.751 3.75 3 3 0 0 0 0 5.305 3 3 0 0 0 3.75 3.751 3 3 0 0 0 5.305 0 3 3 0 0 0 3.751-3.75Zm-2.546-4.46a.75.75 0 0 0-1.214-.883l-3.483 4.79-1.88-1.88a.75.75 0 1 0-1.06 1.061l2.5 2.5a.75.75 0 0 0 1.137-.089l4-5.5Z" clip-rule="evenodd"/></svg>
+          Verified Seller
+        </div>
+        <div class="mrow">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" style="color:#60a5fa"><path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-1.5 0a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" clip-rule="evenodd"/></svg>
+          Worldwide shipping
+        </div>
+      </div>
+      <button class="btn-blue" onclick="alert('Inquiry form')">Send inquiry</button>
+      <button class="btn-out" onclick="alert('Seller profile')">Seller's profile</button>
+      <button class="save-btn" id="save-btn" onclick="toggleSave()">
+        <svg id="save-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#0d6efd" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>
+        <span id="save-lbl">Save for later</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- TABS + YOU MAY LIKE -->
+  <div class="details-bottom">
+    <div class="tabs-box">
+      <div class="tab-headers" id="tab-hdr"></div>
+      <div id="tab-body" class="tab-content"></div>
+    </div>
+    <div class="yml-box">
+      <h4>You may like</h4>
+      <div id="yml-list"></div>
+    </div>
+  </div>
+
+  <!-- RELATED -->
+  <div class="related-section">
+    <h4>Related products</h4>
+    <div class="rel-grid" id="rel-grid"></div>
+  </div>
+
+  <!-- DISCOUNT BANNER -->
+  <div id="disc-banner-wrap"></div>
+
+</div>
+<div id="footer"></div>
+
+<script src="../assets/images.js"></script>
+<script src="../js/shared.js"></script>
+<script>
+const PROD_IMGS=[
+  "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=400&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=400&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1562157873-818bc0726f68?w=400&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=400&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=400&h=400&fit=crop",
+];
+const TIERS=[{qty:"50-100 pcs",price:"$98.00"},{qty:"100-700 pcs",price:"$90.00"},{qty:"700+ pcs",price:"$78.00"}];
+const TABS=['Description','Reviews','Shipping','About seller'];
+const SPECS=[{l:'Model',v:'#8786867'},{l:'Style',v:'Classic style'},{l:'Certificate',v:'ISO-698921212'},{l:'Size',v:'34mm x 450mm x 19mm'},{l:'Memory',v:'360GB RAM'}];
+const FEATS=["Some great feature name here","Lorem ipsum dolor sit amet, consectetur","Duis aute irure dolor in reprehenderit","Some great feature name here"];
+const YML=[
+  {name:"Men Blazers Sets Elegant Formal",price:"$7.00 - $99.50",img:"image_30"},
+  {name:"Men Shirt Sleeve Polo Contrast", price:"$7.00 - $99.50",img:"Bitmap"},
+  {name:"Apple Watch Series Space Gray",  price:"$7.00 - $99.50",img:"image_86_1"},
+  {name:"Basketball Crew Socks",          price:"$7.00 - $99.50",img:"Bitmap"},
+  {name:"New Summer Men's T-Shirts",      price:"$7.00 - $99.50",img:"image_26"},
+];
+const REL=[
+  {name:"Xiaomi Redmi B Original",price:"$32.00 - $40.00",img:"image_24"},
+  {name:"Xiaomi Redmi B Original",price:"$32.00 - $40.00",img:"8_1"},
+  {name:"Xiaomi Redmi B Original",price:"$32.00 - $40.00",img:"image_29"},
+  {name:"Xiaomi Redmi B Original",price:"$32.00 - $40.00",img:"Bitmap_2"},
+  {name:"Xiaomi Redmi B Original",price:"$32.00 - $40.00",img:"image_85_1"},
+  {name:"Xiaomi Redmi B Original",price:"$32.00 - $40.00",img:"7"},
+];
+
+let activeImg=0,activeTier=0,activeTab='Description',saved=false;
+
+document.addEventListener('DOMContentLoaded',()=>{
+  renderHeader();renderFooter();
+  initDetails();
+  document.getElementById('disc-banner-wrap').innerHTML=discBanner();
+});
+
+function initDetails(){
+  document.getElementById('main-img').src=PROD_IMGS[0];
+  document.getElementById('thumb-row').innerHTML=PROD_IMGS.map((s,i)=>
+    `<div class="thumb ${i===0?'on':''}" onclick="setImg(${i},this)"><img src="${s}" alt=""/></div>`
+  ).join('');
+  document.getElementById('d-stars').innerHTML=stars(4,14);
+  document.getElementById('tiers').innerHTML=TIERS.map((t,i)=>
+    `<div class="tier ${i===0?'on':''}" onclick="setTier(${i},this)"><div class="tier-price">${t.price}</div><div class="tier-qty">${t.qty}</div></div>`
+  ).join('');
+  document.getElementById('tab-hdr').innerHTML=TABS.map(t=>
+    `<button class="tab-btn ${t==='Description'?'on':''}" onclick="setTab('${t}',this)">${t}</button>`
+  ).join('');
+  renderTabBody('Description');
+  document.getElementById('yml-list').innerHTML=YML.map(i=>`
+    <div class="yml-item" onclick="window.scrollTo(0,0)">
+      <img src="${gi(i.img)}" alt="${i.name}"/>
+      <div><div class="yml-name">${i.name}</div><div class="yml-price">${i.price}</div></div>
+    </div>`).join('');
+  document.getElementById('rel-grid').innerHTML=REL.map(r=>`
+    <div class="rel-card">
+      <div class="rel-img"><img src="${gi(r.img)}" alt="${r.name}"/></div>
+      <div class="rel-name">${r.name}</div>
+      <div class="rel-price">${r.price}</div>
+    </div>`).join('');
+}
+
+function setImg(i,el){
+  document.getElementById('main-img').src=PROD_IMGS[i];
+  document.querySelectorAll('.thumb').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+}
+function setTier(i,el){
+  document.querySelectorAll('.tier').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+}
+function setTab(tab,el){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  renderTabBody(tab);
+}
+function renderTabBody(tab){
+  const el=document.getElementById('tab-body');
+  if(tab==='Description'){
+    el.innerHTML=`<p style="margin-bottom:12px">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+    <p style="margin-bottom:16px">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+    <table class="spec-table"><tbody>${SPECS.map(s=>`<tr><td>${s.l}</td><td>${s.v}</td></tr>`).join('')}</tbody></table>
+    <ul class="feat-list">${FEATS.map(f=>`<li><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>${f}</li>`).join('')}</ul>`;
+  } else if(tab==='Reviews'){
+    el.innerHTML='<p>No reviews yet.</p>';
+  } else if(tab==='Shipping'){
+    el.innerHTML='<p>Worldwide shipping available. Estimated delivery: 7–14 days.</p>';
+  } else {
+    el.innerHTML='<p>Guanjoi Trading LLC — Verified seller based in Germany, Berlin.</p>';
+  }
+}
+function toggleSave(){
+  saved=!saved;
+  document.getElementById('save-ico').setAttribute('fill',saved?'#ef4444':'none');
+  document.getElementById('save-ico').setAttribute('stroke',saved?'#ef4444':'#0d6efd');
+  document.getElementById('save-lbl').textContent=saved?'Saved':'Save for later';
+}
+</script>
+</body>
+</html>

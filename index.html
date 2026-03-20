@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Brand — Home</title>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div id="header"></div>
+
+<div class="page-wrap">
+
+<!-- ── BANNER ROW ── -->
+<div class="banner-row">
+  <ul class="cat-sidebar" id="cat-sidebar"></ul>
+  <div class="hero-img-wrap">
+    <img id="hero-img" src="" alt="Banner"/>
+    <div class="hero-text">
+      <p>Latest trending</p>
+      <h1>Electronic<br>items</h1>
+      <button class="learn-btn" onclick="window.location.href='pages/grid-view.html'">Learn more</button>
+    </div>
+  </div>
+  <div class="right-cards">
+    <div class="user-card">
+      <div class="urow">
+        <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="user"/>
+        <span>Hi, user<br>let's get started</span>
+      </div>
+      <button class="btn-blue" onclick="alert('Join now')">Join now</button>
+      <button class="btn-white" onclick="alert('Log in')">Log in</button>
+    </div>
+    <div class="promo-orange" onclick="alert('New supplier offer')">Get US $10 off<br>with a new supplier</div>
+    <div class="promo-teal" onclick="alert('Send quotes')">Send quotes with<br>supplier preferences</div>
+  </div>
+</div>
+
+<!-- ── DEALS ── -->
+<div class="deals-row">
+  <div class="deals-timer">
+    <h3>Deals and offers</h3>
+    <p>Hygiene equipments</p>
+    <div class="timer-wrap">
+      <div class="t-box"><b id="td">04</b><span>Days</span></div>
+      <div class="t-box"><b id="th">13</b><span>Hour</span></div>
+      <div class="t-box"><b id="tm">34</b><span>Min</span></div>
+      <div class="t-box"><b id="ts">56</b><span>Sec</span></div>
+    </div>
+  </div>
+  <div class="deal-products" id="deal-products"></div>
+</div>
+
+<!-- ── HOME & OUTDOOR ── -->
+<div class="cat-section">
+  <div class="cat-banner" id="home-banner">
+    <h2>Home and outdoor</h2>
+    <button onclick="window.location.href='pages/grid-view.html'">Source now</button>
+  </div>
+  <div class="mini-grid" id="home-grid"></div>
+</div>
+
+<!-- ── ELECTRONICS ── -->
+<div class="cat-section">
+  <div class="cat-banner" id="elec-banner">
+    <h2>Consumer<br>electronics<br>and gadgets</h2>
+    <button onclick="window.location.href='pages/grid-view.html'">Source now</button>
+  </div>
+  <div class="mini-grid" id="elec-grid"></div>
+</div>
+
+<!-- ── REQUEST SECTION ── -->
+<div class="request-section">
+  <div class="req-text">
+    <h2>An easy way to send<br>requests to all suppliers</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt.</p>
+  </div>
+  <div class="req-form">
+    <h4>Send quote to suppliers</h4>
+    <input type="text" id="req-item" placeholder="What item you need?"/>
+    <textarea id="req-details" placeholder="Type more details"></textarea>
+    <div class="qty-row">
+      <input type="number" id="req-qty" placeholder="Quantity"/>
+      <select id="req-unit"><option>Pcs</option><option>Kg</option><option>Lbs</option><option>Tons</option><option>Boxes</option></select>
+    </div>
+    <button class="send-btn" onclick="sendInquiry()">Send inquiry</button>
+  </div>
+</div>
+
+<!-- ── RECOMMENDED ── -->
+<div class="section-block">
+  <h2>Recommended items</h2>
+  <div class="rec-grid" id="rec-grid"></div>
+</div>
+
+<!-- ── EXTRA SERVICES ── -->
+<div class="section-block">
+  <h2>Our extra services</h2>
+  <div class="svc-grid" id="svc-grid"></div>
+</div>
+
+<!-- ── SUPPLIERS BY REGION ── -->
+<div class="section-block">
+  <h2>Suppliers by region</h2>
+  <div class="sup-grid" id="sup-grid"></div>
+</div>
+
+</div><!-- end page-wrap -->
+
+<div id="footer"></div>
+
+<script src="assets/images.js"></script>
+<script src="js/shared.js"></script>
+<script>
+const CATS=[
+  {name:'Automobiles',url:'pages/automobiles.html'},
+  {name:'Clothes and wear',url:'pages/clothes.html'},
+  {name:'Home interiors',url:'pages/home-interiors.html'},
+  {name:'Computer and tech',url:'pages/computer-tech.html'},
+  {name:'Tools, equipments',url:'pages/tools-equipment.html'},
+  {name:'Sports and outdoor',url:'pages/sports-outdoor.html'},
+  {name:'Animal and pets',url:'pages/animal-pets.html'},
+  {name:'Machinery tools',url:'pages/machinery-tools.html'},
+  {name:'More category',url:'pages/more-categories.html'},
+];
+let selCat={name:'Automobiles'};
+
+const DEALS=[
+  {name:"Smart watches",  disc:"-25%",img:"8_1"},
+  {name:"Laptops",        disc:"-15%",img:"image_34"},
+  {name:"GoPro cameras",  disc:"-40%",img:"6_1"},
+  {name:"Headphones",     disc:"-25%",img:"image_29"},
+  {name:"Canon cameras",  disc:"-25%",img:"image_23"},
+];
+
+const HOME_PRODS=[
+  {name:"Soft chairs",    price:"USD 19",  img:"1"},
+  {name:"Kitchen dishes", price:"USD 19",  img:"image_93"},
+  {name:"Smart watches",  price:"USD 19",  img:"3"},
+  {name:"Kitchen mixer",  price:"USD 100", img:"9"},
+  {name:"Blenders",       price:"USD 39",  img:"9"},
+  {name:"Home appliance", price:"USD 19",  img:"7"},
+  {name:"Coffee maker",   price:"USD 10",  img:"8"},
+];
+
+const ELEC_PRODS=[
+  {name:"Smart watches",   price:"USD 19",  img:"3"},
+  {name:"Cameras",         price:"USD 89",  img:"6_1"},
+  {name:"Headphones",      price:"USD 10",  img:"image_29"},
+  {name:"Smart watches",   price:"USD 90",  img:"3"},
+  {name:"Gaming set",      price:"USD 35",  img:"image_29"},
+  {name:"Laptops & PC",    price:"USD 340", img:"image_34"},
+  {name:"Smartphones",     price:"USD 19",  img:"image_23"},
+  {name:"Electric kettle", price:"USD 240", img:"image_85_1"},
+];
+
+const REC_ITEMS=[
+  {name:"T-shirts with multiple colors, for men",   price:"$10.30",img:"Bitmap"},
+  {name:"Jeans shorts for men blue color",          price:"$10.30",img:"Bitmap_2"},
+  {name:"Brown winter coat medium size",            price:"$12.50",img:"image_30"},
+  {name:"Jeans bag for travel for men",             price:"$34.00",img:"image_26"},
+  {name:"Leather wallet",                           price:"$99.00",img:"image_24"},
+  {name:"Canon camera black, 100x zoom",            price:"$9.99", img:"6_1"},
+  {name:"Headset for gaming with mic",              price:"$8.99", img:"image_29"},
+  {name:"Smartwatch silver color modern",           price:"$10.30",img:"8_1"},
+  {name:"Blue wallet for men leather material",     price:"$10.30",img:"image_24"},
+  {name:"Jeans bag for travel for men",             price:"$80.95",img:"image_26"},
+];
+
+const SVC_ITEMS=[
+  {title:"Source from Industry Hubs",              img:"Mask_group"},
+  {title:"Customize Your Products",                img:"Mask_group_1"},
+  {title:"Fast, reliable shipping by ocean or air",img:"image_106"},
+  {title:"Product monitoring and inspection",      img:"image_107"},
+];
+
+const REGIONS=[
+  {name:"Arabic Emirates",url:"shopname.ae",   code:"ae"},
+  {name:"Australia",      url:"shopname.ae",   code:"au"},
+  {name:"United States",  url:"shopname.ae",   code:"us"},
+  {name:"Russia",         url:"shopname.ru",   code:"ru"},
+  {name:"Italy",          url:"shopname.it",   code:"it"},
+  {name:"Denmark",        url:"denmark.com.dk",code:"dk"},
+  {name:"France",         url:"shopname.com.fr",code:"fr"},
+  {name:"Arabic Emirates",url:"shopname.ae",   code:"ae"},
+  {name:"China",          url:"shopname.cn",   code:"cn"},
+  {name:"Great Britain",  url:"shopname.co.uk",code:"gb"},
+];
+
+document.addEventListener('DOMContentLoaded',()=>{
+  renderHeader();
+  renderFooter();
+  initPage();
+  startTimer();
+});
+
+function initPage(){
+  // Logo already set in renderHeader
+  document.getElementById('hero-img').src = gi('Banner_board_800x420_2');
+  document.getElementById('home-banner').style.backgroundImage = `url(${gi('Group_969')})`;
+  document.getElementById('elec-banner').style.backgroundImage = `url(${gi('image_98')})`;
+
+  // Sidebar cats
+  document.getElementById('cat-sidebar').innerHTML = CATS.map(c=>
+    `<li class="${c.name===selCat?'active':''}" onclick="window.location.href='${c.url}'">${c.name}</li>`
+  ).join('');
+
+  // Deals
+  document.getElementById('deal-products').innerHTML = DEALS.map(d=>`
+    <div class="deal-item" onclick="window.location.href='pages/details.html'">
+      <img src="${gi(d.img)}" alt="${d.name}"/>
+      <p>${d.name}</p>
+      <span class="deal-badge">${d.disc}</span>
+    </div>`).join('');
+
+  // Home grid
+  document.getElementById('home-grid').innerHTML = HOME_PRODS.map(p=>`
+    <div class="mini-cell" onclick="window.location.href='pages/details.html'">
+      <div class="info"><p class="name">${p.name}</p><p class="from">From</p><p class="price">${p.price}</p></div>
+      <img src="${gi(p.img)}" alt="${p.name}"/>
+    </div>`).join('');
+
+  // Electronics grid
+  document.getElementById('elec-grid').innerHTML = ELEC_PRODS.map(p=>`
+    <div class="mini-cell" onclick="window.location.href='pages/details.html'">
+      <div class="info"><p class="name">${p.name}</p><p class="from">From</p><p class="price">${p.price}</p></div>
+      <img src="${gi(p.img)}" alt="${p.name}"/>
+    </div>`).join('');
+
+  // Recommended
+  document.getElementById('rec-grid').innerHTML = REC_ITEMS.map(i=>`
+    <div class="rec-card" onclick="window.location.href='pages/details.html'">
+      <div class="img-wrap"><img src="${gi(i.img)}" alt="${i.name}"/></div>
+      <p class="price">${i.price}</p>
+      <p class="pname">${i.name}</p>
+    </div>`).join('');
+
+  // Services
+  document.getElementById('svc-grid').innerHTML = SVC_ITEMS.map(s=>`
+    <div class="svc-card" onclick="alert('${s.title}')">
+      <div class="svc-img"><img src="${gi(s.img)}" alt="${s.title}"/></div>
+      <div class="svc-body"><p>${s.title}</p></div>
+    </div>`).join('');
+
+  // Suppliers
+  document.getElementById('sup-grid').innerHTML = REGIONS.map(r=>`
+    <div class="sup-item" onclick="alert('Suppliers in ${r.name}')">
+      <img src="https://flagcdn.com/w40/${r.code}.png" alt="${r.name}" onerror="this.style.display='none'"/>
+      <div><div class="sup-name">${r.name}</div><div class="sup-url">${r.url}</div></div>
+    </div>`).join('');
+}
+
+function sendInquiry(){
+  const item=document.getElementById('req-item').value.trim();
+  if(!item){alert('Please enter the item you need.');return;}
+  alert(`Inquiry sent!\nItem: ${item}\nQty: ${document.getElementById('req-qty').value} ${document.getElementById('req-unit').value}`);
+  document.getElementById('req-item').value='';
+  document.getElementById('req-details').value='';
+  document.getElementById('req-qty').value='';
+}
+
+const timerEnd=Date.now()+(4*86400+13*3600+34*60+56)*1000;
+function startTimer(){
+  setInterval(()=>{
+    const d=Math.max(0,timerEnd-Date.now());
+    const pad=n=>String(n).padStart(2,'0');
+    document.getElementById('td').textContent=pad(Math.floor(d/86400000));
+    document.getElementById('th').textContent=pad(Math.floor(d%86400000/3600000));
+    document.getElementById('tm').textContent=pad(Math.floor(d%3600000/60000));
+    document.getElementById('ts').textContent=pad(Math.floor(d%60000/1000));
+  },1000);
+}
+</script>
+</body>
+</html>

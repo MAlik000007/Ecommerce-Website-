@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Brand — Computer & Tech</title>
+<link rel="stylesheet" href="../css/style.css"/>
+<style>
+.cat-hero{background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 60%,#0369a1 100%);border-radius:6px;padding:32px 36px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:24px;position:relative;overflow:hidden}
+.cat-hero-text h1{font-size:28px;font-weight:700;color:#fff;margin-bottom:6px}
+.cat-hero-text p{font-size:13px;color:rgba(255,255,255,.7);max-width:380px;line-height:1.7}
+.cat-hero-stats{display:flex;gap:24px;margin-top:18px}
+.hstat b{display:block;font-size:18px;font-weight:700;color:#38bdf8}
+.hstat span{font-size:11px;color:rgba(255,255,255,.55)}
+.cat-hero-badge{background:rgba(56,189,248,.15);border:1px solid rgba(56,189,248,.3);border-radius:8px;padding:14px 20px;color:#7dd3fc;font-size:13px;flex-shrink:0;line-height:1.8}
+.subcats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:16px}
+.subcat-card{background:#fff;border:1px solid #f0f0f0;border-radius:6px;padding:14px 10px;text-align:center;cursor:pointer;transition:all .15s}
+.subcat-card:hover,.subcat-card.active{border-color:#0369a1;background:#f0f9ff}
+.subcat-icon{font-size:20px;margin-bottom:6px}
+.subcat-name{font-size:11px;font-weight:600;color:#333}
+.subcat-count{font-size:10px;color:#aaa;margin-top:2px}
+.compare-bar{background:#fff;border:1px solid #e0e0e0;border-radius:6px;padding:12px 18px;display:flex;align-items:center;gap:12px;margin-bottom:14px;font-size:12px;color:#555}
+.compare-bar span{font-weight:600;color:#0369a1}
+</style>
+</head>
+<body>
+<div id="header"></div>
+<div class="page-wrap">
+  <div class="breadcrumb">
+    <span onclick="window.location.href='../index.html'">Home</span><span class="sep">›</span>
+    <span class="cur">Computer and tech</span>
+  </div>
+  <div class="cat-hero">
+    <div class="cat-hero-text">
+      <h1>💻 Computer & Tech</h1>
+      <p>The latest laptops, desktops, peripherals, networking gear and components. Trade prices on bulk orders from verified suppliers.</p>
+      <div class="cat-hero-stats">
+        <div class="hstat"><b>34,000+</b><span>Products</span></div>
+        <div class="hstat"><b>Top brands</b><span>Apple, Dell, HP...</span></div>
+        <div class="hstat"><b>2-Year</b><span>Warranty</span></div>
+      </div>
+    </div>
+    <div class="cat-hero-badge">💡 Tech experts<br>available for advice<br><strong style="color:#38bdf8">Chat now →</strong></div>
+  </div>
+  <div class="subcats">
+    <div class="subcat-card active"><div class="subcat-icon">💻</div><div class="subcat-name">All</div><div class="subcat-count">3,400</div></div>
+    <div class="subcat-card"><div class="subcat-icon">🖥️</div><div class="subcat-name">Desktops</div><div class="subcat-count">620</div></div>
+    <div class="subcat-card"><div class="subcat-icon">🖨️</div><div class="subcat-name">Printers</div><div class="subcat-count">280</div></div>
+    <div class="subcat-card"><div class="subcat-icon">🖱️</div><div class="subcat-name">Peripherals</div><div class="subcat-count">940</div></div>
+    <div class="subcat-card"><div class="subcat-icon">📡</div><div class="subcat-name">Networking</div><div class="subcat-count">410</div></div>
+    <div class="subcat-card"><div class="subcat-icon">💾</div><div class="subcat-name">Components</div><div class="subcat-count">520</div></div>
+  </div>
+  <div class="compare-bar">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="#0369a1" style="width:16px;height:16px"><path d="M10 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/><path fill-rule="evenodd" d="M.664 10.59a1.651 1.651 0 0 1 0-1.186A10.004 10.004 0 0 1 10 3c4.257 0 7.893 2.66 9.336 6.41.147.381.146.804 0 1.186A10.004 10.004 0 0 1 10 17c-4.257 0-7.893-2.66-9.336-6.41ZM14 10a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" clip-rule="evenodd"/></svg>
+    <span>Pro tip:</span> Use our <strong>Compare</strong> tool — tick up to 4 products to compare specs side by side
+  </div>
+  <div class="listing-layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="listing-main">
+      <div class="toolbar">
+        <p class="toolbar-info"><strong id="cnt">16</strong> items in <strong>Computer & Tech</strong></p>
+        <div class="toolbar-right">
+          <label style="display:flex;align-items:center;gap:5px;font-size:12px;color:#666;cursor:pointer">
+            <input type="checkbox" id="ver-only" onchange="applyF()" style="accent-color:#0369a1"/>Verified only
+          </label>
+          <select class="sort-sel" id="sort-sel" onchange="applyF()">
+            <option>Featured</option><option>Price: Low to High</option><option>Price: High to Low</option><option>Most Orders</option>
+          </select>
+          <div class="view-btns">
+            <button class="vbtn on" id="gbtn" onclick="setV('grid')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M4.25 2A2.25 2.25 0 0 0 2 4.25v2.5A2.25 2.25 0 0 0 4.25 9h2.5A2.25 2.25 0 0 0 9 6.75v-2.5A2.25 2.25 0 0 0 6.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 2 13.25v2.5A2.25 2.25 0 0 0 4.25 18h2.5A2.25 2.25 0 0 0 9 15.75v-2.5A2.25 2.25 0 0 0 6.75 11h-2.5Zm9-9A2.25 2.25 0 0 0 11 4.25v2.5A2.25 2.25 0 0 0 13.25 9h2.5A2.25 2.25 0 0 0 18 6.75v-2.5A2.25 2.25 0 0 0 15.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 11 13.25v2.5A2.25 2.25 0 0 0 13.25 18h2.5A2.25 2.25 0 0 0 18 15.75v-2.5A2.25 2.25 0 0 0 15.75 11h-2.5Z" clip-rule="evenodd"/></svg></button>
+            <button class="vbtn" id="lbtn" onclick="setV('list')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 4.75A.75.75 0 0 1 2.75 4h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 4.75Zm0 10.5a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75ZM2 10a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 10Z" clip-rule="evenodd"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="tags-row" id="tags-row"></div>
+      <div id="products-area"></div>
+      <div class="pager" id="pager"></div>
+    </div>
+  </div>
+</div>
+<div id="footer"></div>
+<script src="../assets/images.js"></script>
+<script src="../js/shared.js"></script>
+<script>
+const PRODS=[
+  {id:1,name:"Apple MacBook Pro 14\" M3 Pro 512GB",price:1999.00,oldPrice:2199.00,rating:5.0,orders:340,ship:"Free Shipping",verified:true,brand:"Apple",feat:"M3 Pro",img:"image_34",desc:"Apple M3 Pro chip, 18GB RAM, 512GB SSD, Liquid Retina XDR display, 18hr battery."},
+  {id:2,name:"Dell XPS 15 Core i9 RTX 4060 1TB",price:1749.00,oldPrice:2000.00,rating:4.5,orders:210,ship:"Free Shipping",verified:true,brand:"Dell",feat:"RTX 4060",img:"image_34",desc:"Intel i9-13900H, 32GB DDR5, 1TB NVMe, OLED 3.5K touch display."},
+  {id:3,name:"Samsung 34\" Curved Ultrawide Monitor",price:649.00,oldPrice:799.00,rating:5.0,orders:180,ship:"Free Shipping",verified:true,brand:"Samsung",feat:"165Hz UWQHD",img:"image_34",desc:"3440x1440 VA panel, 165Hz, 1ms, AMD FreeSync Premium, USB-C 90W."},
+  {id:4,name:"Logitech MX Master 3S Wireless Mouse",price:99.00,oldPrice:120.00,rating:5.0,orders:1400,ship:"Free Shipping",verified:true,brand:"Logitech",feat:"8000 DPI",img:"image_23",desc:"8000 DPI, 70-day battery, MagSpeed scroll, works on glass, Bluetooth & USB."},
+  {id:5,name:"Keychron K8 Pro QMK Mechanical Keyboard",price:109.00,oldPrice:null,rating:4.5,orders:720,ship:"Free Shipping",verified:true,brand:"Keychron",feat:"QMK/VIA",img:"image_29",desc:"Hot-swappable, RGB backlight, Gateron G Pro switches, wireless TKL."},
+  {id:6,name:"Samsung 990 Pro NVMe SSD 2TB",price:149.00,oldPrice:200.00,rating:5.0,orders:950,ship:"Free Shipping",verified:true,brand:"Samsung",feat:"7450MB/s",img:"image_23",desc:"7450/6900 MB/s read/write, PCIe 4.0 M.2, with heatsink model available."},
+  {id:7,name:"TP-Link Deco XE75 Wi-Fi 6E Mesh System",price:299.00,oldPrice:380.00,rating:4.5,orders:290,ship:"Free Shipping",verified:true,brand:"TP-Link",feat:"Wi-Fi 6E",img:"image_86",desc:"Tri-band 5400Mbps, covers 650m², 3-pack, AI-driven mesh, no dead zones."},
+  {id:8,name:"Corsair Vengeance RGB DDR5 32GB 6000MHz",price:119.00,oldPrice:150.00,rating:4.5,orders:640,ship:"Free Shipping",verified:true,brand:"Corsair",feat:"DDR5 6000MHz",img:"image_86",desc:"32GB (2x16GB) kit, Intel XMP 3.0 & AMD EXPO, iCUE RGB lighting."},
+  {id:9,name:"HP LaserJet Pro 4001dw Monochrome",price:299.00,oldPrice:350.00,rating:4.5,orders:155,ship:"Free Shipping",verified:true,brand:"HP",feat:"Wi-Fi / Duplex",img:"image_86",desc:"42ppm, automatic duplex, wireless, 50k page monthly duty cycle."},
+  {id:10,name:"ASUS ROG Strix B650E-F Gaming Motherboard",price:259.00,oldPrice:320.00,rating:4.5,orders:118,ship:"Free Shipping",verified:true,brand:"ASUS",feat:"AM5 / DDR5",img:"image_33",desc:"AMD AM5, DDR5-7200+, PCIe 5.0, Wi-Fi 6E, 4x M.2, Aura Sync RGB."},
+  {id:11,name:"Anker 727 Charging Station 100W GaN",price:69.00,oldPrice:85.00,rating:5.0,orders:1800,ship:"Free Shipping",verified:true,brand:"Anker",feat:"100W GaN",img:"image_23",desc:"6 ports, 4 USB-C + 2 USB-A, charges MacBook Pro at full speed."},
+  {id:12,name:"Sony WH-1000XM5 Wireless Headphones",price:349.00,oldPrice:400.00,rating:5.0,orders:760,ship:"Free Shipping",verified:true,brand:"Sony",feat:"ANC",img:"image_29",desc:"Industry-leading noise cancelling, 30hr battery, multipoint connection, Hi-Res Audio."},
+  {id:13,name:"Elgato Stream Deck MK.2 15-Key",price:149.00,oldPrice:180.00,rating:4.5,orders:390,ship:"Free Shipping",verified:true,brand:"Elgato",feat:"15 Keys",img:"image_86",desc:"Customisable LCD keys, plugin ecosystem, works with OBS, Teams, Spotify."},
+  {id:14,name:"Western Digital Black 8TB HDD",price:199.00,oldPrice:240.00,rating:4.5,orders:260,ship:"Free Shipping",verified:true,brand:"WD",feat:"8TB / 7200rpm",img:"image_33",desc:"7200 RPM, 256MB cache, 5-year warranty, for desktop gaming PC."},
+  {id:15,name:"Razer DeathAdder V3 Pro Wireless Gaming Mouse",price:149.00,oldPrice:180.00,rating:5.0,orders:430,ship:"Free Shipping",verified:false,brand:"Razer",feat:"30000 DPI",img:"image_23",desc:"Focus Pro 30K optical sensor, 90hr battery, 63g ultra-light, HyperSpeed wireless."},
+  {id:16,name:"iPad Pro 13\" M4 Wi-Fi 256GB",price:1299.00,oldPrice:null,rating:5.0,orders:220,ship:"Free Shipping",verified:true,brand:"Apple",feat:"M4 Chip",img:"image_34",desc:"Ultra Retina XDR display, Apple Pencil Pro support, 10hr battery, NanoTexture glass option."},
+];
+const brandOpts=[...new Set(PRODS.map(p=>p.brand))];
+const featOpts=[...new Set(PRODS.map(p=>p.feat))];
+let selBrands=[];let selFeats=[];let selRatings=[];let minP=null,maxP=null;let vm='grid';let pg=1,perPg=9;let wl=[];
+const ratingOpts=[5,4,3,2];
+document.addEventListener('DOMContentLoaded',()=>{renderHeader();renderFooter();buildSidebar();applyF();});
+function buildSidebar(){document.getElementById('sidebar').innerHTML=sb('Brands',brandOpts.map(o=>`<label class="chk-row"><input type="checkbox" ${selBrands.includes(o)?'checked':''} onchange="toggle(selBrands,'${o}');pg=1;applyF()" style="accent-color:#0369a1"/>${o}</label>`).join(''))+sb('Features',featOpts.map(o=>`<label class="chk-row"><input type="checkbox" ${selFeats.includes(o)?'checked':''} onchange="toggle(selFeats,'${o}');pg=1;applyF()" style="accent-color:#0369a1"/>${o}</label>`).join(''))+`<div class="sb-section"><div class="sb-title">Price range</div><div class="price-inputs"><input type="number" id="min-p" placeholder="Min" value="${minP||''}"/><input type="number" id="max-p" placeholder="Max" value="${maxP||''}"/></div><button class="apply-btn" onclick="applyPrice()">Apply</button></div>`+sb('Ratings',ratingOpts.map(r=>`<label class="chk-row"><input type="checkbox" ${selRatings.includes(r)?'checked':''} onchange="toggleR(${r})" style="accent-color:#0369a1"/>${stars(r,11)} <span style="font-size:11px;color:#888">${r}.0+</span></label>`).join(''));}
+function sb(t,c){return`<div class="sb-section"><div class="sb-title">${t}</div>${c}</div>`;}
+function toggle(arr,v){const i=arr.indexOf(v);i>-1?arr.splice(i,1):arr.push(v);}
+function toggleR(r){toggle(selRatings,r);pg=1;applyF();}
+function applyPrice(){minP=document.getElementById('min-p')?.value?+document.getElementById('min-p').value:null;maxP=document.getElementById('max-p')?.value?+document.getElementById('max-p').value:null;pg=1;applyF();}
+function getFiltered(){let p=[...PRODS];if(document.getElementById('ver-only')?.checked)p=p.filter(x=>x.verified);if(selBrands.length)p=p.filter(x=>selBrands.includes(x.brand));if(selFeats.length)p=p.filter(x=>selFeats.includes(x.feat));if(selRatings.length)p=p.filter(x=>selRatings.some(r=>x.rating>=r));if(minP!==null)p=p.filter(x=>x.price>=minP);if(maxP!==null)p=p.filter(x=>x.price<=maxP);const sort=document.getElementById('sort-sel')?.value||'Featured';if(sort==='Price: Low to High')p.sort((a,b)=>a.price-b.price);if(sort==='Price: High to Low')p.sort((a,b)=>b.price-a.price);if(sort==='Most Orders')p.sort((a,b)=>b.orders-a.orders);return p;}
+function applyF(){buildSidebar();const tags=[...selBrands.map(b=>({l:b,t:'brand'})),...selFeats.map(f=>({l:f,t:'feat'})),...selRatings.map(r=>({l:r+' star',t:'rating'}))];document.getElementById('tags-row').innerHTML=tags.map(t=>`<span class="ftag">${t.l}<button onclick="rmTag('${t.t}','${t.l}')">×</button></span>`).join('')+(tags.length?`<button class="clr-all" onclick="clearF()">Clear all filter</button>`:'');const filtered=getFiltered();document.getElementById('cnt').textContent=filtered.length;const total=Math.max(1,Math.ceil(filtered.length/perPg));if(pg>total)pg=total;const paged=filtered.slice((pg-1)*perPg,pg*perPg);const area=document.getElementById('products-area');if(vm==='grid'){area.innerHTML=`<div class="products-grid">${paged.map(p=>`<div class="p-card" onclick="window.location.href='details.html'"><div class="pimg"><img src="${gi(p.img)}" alt="${p.name}"/><button class="wish" onclick="event.stopPropagation();toggleWL(${p.id})"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="${wl.includes(p.id)?'#ef4444':'none'}" stroke="${wl.includes(p.id)?'#ef4444':'#ccc'}" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg></button></div><div class="p-prices"><span class="p-main-price">$${p.price.toFixed(2)}</span>${p.oldPrice?`<span class="p-old-price">$${p.oldPrice.toFixed(2)}</span>`:''}</div><div class="p-stars">${stars(p.rating)}<span>${p.rating}</span>${p.verified?'<span style="color:#0369a1;font-size:10px;margin-left:4px">✓ Verified</span>':''}</div><p class="p-name">${p.name}</p><p style="font-size:10px;color:#aaa;margin-top:3px">${p.orders} orders · ${p.ship}</p></div>`).join('')}</div>`;}else{area.innerHTML=`<div class="products-list">${paged.map(p=>`<div class="lcard" onclick="window.location.href='details.html'"><img src="${gi(p.img)}" alt="${p.name}"/><div class="lcard-info"><div class="lcard-top"><span class="lcard-name">${p.name}</span></div><div class="lcard-prices"><span class="lcard-price">$${p.price.toFixed(2)}</span>${p.oldPrice?`<span class="lcard-old">$${p.oldPrice.toFixed(2)}</span>`:''}</div><div class="lcard-meta">${stars(p.rating)}<span>${p.rating}</span>·<span>${p.orders} orders</span>·<span class="lcard-ship">${p.ship}</span>${p.verified?'·<span style="color:#0369a1;font-weight:500">✓ Verified</span>':''}</div><p class="lcard-desc">${p.desc}</p><div style="display:flex;gap:6px;margin-top:8px"><span style="background:#f0f9ff;color:#0369a1;font-size:10px;padding:2px 8px;border-radius:20px;font-weight:500">${p.brand}</span><span style="background:#f5f5f5;color:#666;font-size:10px;padding:2px 8px;border-radius:20px">${p.feat}</span></div></div></div>`).join('')}</div>`;}renderPager('pager',pg,total,'goP');}
+function goP(n){pg=n;applyF();window.scrollTo(0,200);}
+function setV(v){vm=v;document.getElementById('gbtn').classList.toggle('on',v==='grid');document.getElementById('lbtn').classList.toggle('on',v==='list');applyF();}
+function toggleWL(id){const i=wl.indexOf(id);i>-1?wl.splice(i,1):wl.push(id);applyF();}
+function rmTag(t,l){if(t==='brand'){const i=selBrands.indexOf(l);if(i>-1)selBrands.splice(i,1);}if(t==='feat'){const i=selFeats.indexOf(l);if(i>-1)selFeats.splice(i,1);}if(t==='rating'){const r=parseInt(l);const i=selRatings.indexOf(r);if(i>-1)selRatings.splice(i,1);}pg=1;applyF();}
+function clearF(){selBrands=[];selFeats=[];selRatings=[];pg=1;applyF();}
+</script>
+</body>
+</html>
